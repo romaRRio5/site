@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Свяжитесь с командой сайта «Исследователь гор и вулканов». Задайте вопрос или предложите новую локацию.">
+  <title>Исследователь гор и вулканов | Контакты</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("site-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Исследователь гор и вулканов</h1>
+        <p class="subtitle">Откройте самые мощные природные образования Земли</p>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Включить тёмную тему" aria-pressed="false">
+          <span class="theme-toggle-icon theme-icon-moon" aria-hidden="true">🌙</span>
+          <span class="theme-toggle-icon theme-icon-sun" aria-hidden="true">☀️</span>
+          <span class="theme-toggle-text">Тёмная</span>
+        </button>
+        <button class="nav-toggle" type="button" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="main-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="gallery.html">Галерея</a></li>
+            <li><a href="contacts.html" class="active" aria-current="page">Контакты</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="contact-main">
+    <section class="page-intro" aria-labelledby="contact-heading">
+      <div class="container">
+        <h2 id="contact-heading">Свяжитесь с нами</h2>
+        <p>Есть вопрос о горах, вулканах или этом учебном проекте? Напишите через форму ниже или свяжитесь в социальных сетях.</p>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="developer-heading">
+      <div class="container contact-layout">
+        <aside class="developer-card" aria-labelledby="developer-heading">
+          <h2 id="developer-heading">Информация о разработчике</h2>
+          <ul class="developer-info">
+            <li><strong>ФИО:</strong> Ганаденов Роман</li>
+            <li><strong>Email:</strong> <a href="mailto:msc.ganadenov.r@gmail.com">msc.ganadenov.r@gmail.com</a></li>
+            <li><strong>Местоположение:</strong> Москва</li>
+            <li><strong>Специализация:</strong> Сайт о географии и природных чудесах</li>
+          </ul>
+          <h3>Социальные сети</h3>
+          <ul class="social-links">
+            <li><a href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+            <li><a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Discord</a></li>
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          </ul>
+        </aside>
+
+        <section class="form-section" aria-labelledby="form-heading">
+          <h2 id="form-heading">Форма обратной связи</h2>
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-group">
+              <label for="name">Имя <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="name" name="name" required autocomplete="name" placeholder="Ваше полное имя">
+            </div>
+            <div class="form-group">
+              <label for="email">Email <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" required autocomplete="email" placeholder="вы@example.com">
+            </div>
+            <div class="form-group">
+              <label for="subject">Тема <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="subject" name="subject" required placeholder="О чём ваше сообщение?">
+            </div>
+            <div class="form-group">
+              <label for="message">Сообщение <span class="required-mark" aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" rows="5" required placeholder="Напишите ваше сообщение..."></textarea>
+            </div>
+            <div class="form-group form-checkbox">
+              <input type="checkbox" id="consent" name="consent" required>
+              <label for="consent">Я согласен(на) на обработку персональных данных для ответа на данное обращение.</label>
+            </div>
+            <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary">Отправить сообщение</button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section class="content-section section-alt availability-section" aria-labelledby="availability-heading">
+      <div class="container">
+        <h2 id="availability-heading">Время работы</h2>
+        <div class="availability-card">
+          <p class="availability-days">Понедельник &ndash; пятница</p>
+          <p class="availability-time">09:00 &ndash; 18:00</p>
+          <p class="availability-note">Ответ обычно отправляется в течение одного рабочего дня в указанные часы.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section faq-section" aria-labelledby="faq-heading">
+      <div class="container">
+        <h2 id="faq-heading">Часто задаваемые вопросы</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Как часто обновляется контент?</summary>
+            <p>Образовательные материалы и описания в галерее пересматриваются каждый семестр. Крупные геологические события или новые исследования могут повлечь дополнительные обновления вне графика.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Могут ли посетители предложить новые локации?</summary>
+            <p>Да. Используйте форму обратной связи, чтобы предложить горы, вулканы или регионы для публикации. Укажите название и кратко объясните, почему объект значим.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Откуда взяты факты на сайте?</summary>
+            <p>Информация собрана из рецензируемых учебников по геологии, баз данных USGS и Смитсоновского института, материалов национальных парков и авторитетных географических изданий из учебной программы.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Как связаться с владельцем сайта?</summary>
+            <p>Заполните форму на этой странице, напишите на email из карточки разработчика или обратитесь через Telegram, Discord или Instagram в указанные часы работы.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><span class="student-name">Ганаденов Роман</span></p>
+      <p>Студент первого курса</p>
+      <p>&copy; <span class="current-year">2026</span> Исследователь гор и вулканов</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

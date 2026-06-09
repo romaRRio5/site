@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Фотогалерея гор, вулканов и ландшафтов со всего мира.">
+  <title>Исследователь гор и вулканов | Галерея</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("site-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Исследователь гор и вулканов</h1>
+        <p class="subtitle">Откройте самые мощные природные образования Земли</p>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Включить тёмную тему" aria-pressed="false">
+          <span class="theme-toggle-icon theme-icon-moon" aria-hidden="true">🌙</span>
+          <span class="theme-toggle-icon theme-icon-sun" aria-hidden="true">☀️</span>
+          <span class="theme-toggle-text">Тёмная</span>
+        </button>
+        <button class="nav-toggle" type="button" aria-label="Открыть меню навигации" aria-expanded="false" aria-controls="main-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="gallery.html" class="active" aria-current="page">Галерея</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="gallery-main">
+    <section class="page-intro" aria-labelledby="gallery-heading">
+      <div class="container">
+        <h2 id="gallery-heading">Галерея гор и вулканов</h2>
+        <p>Просматривайте величественные вершины, действующие вулканы и захватывающие ландшафты. Фильтруйте по категориям, переключайте вид и отмечайте понравившиеся снимки.</p>
+      </div>
+    </section>
+
+    <section class="gallery-controls-section" aria-label="Управление галереей">
+      <div class="container">
+        <div class="stats-panel" aria-live="polite">
+          <div class="stat-item">
+            <span class="stat-label">Всего изображений</span>
+            <span class="stat-value" id="total-images">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Всего лайков</span>
+            <span class="stat-value" id="total-likes">0</span>
+          </div>
+        </div>
+
+        <div class="control-groups">
+          <div class="filter-group" role="group" aria-label="Фильтр по категории">
+            <span class="control-label">Фильтр:</span>
+            <button type="button" class="filter-btn active" data-filter="all">Все</button>
+            <button type="button" class="filter-btn" data-filter="mountains">Горы</button>
+            <button type="button" class="filter-btn" data-filter="volcanoes">Вулканы</button>
+            <button type="button" class="filter-btn" data-filter="landscapes">Пейзажи</button>
+          </div>
+          <div class="view-group" role="group" aria-label="Переключение вида отображения">
+            <span class="control-label">Вид:</span>
+            <button type="button" class="view-btn active" data-view="grid">Сетка</button>
+            <button type="button" class="view-btn" data-view="list">Список</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" aria-label="Галерея изображений">
+      <div class="container">
+        <div id="gallery-grid" class="gallery-grid">
+          <article class="gallery-card" data-category="mountains">
+            <div class="gallery-card-image">
+              <img src="images/everest.webp" alt="Эверест в Гималаях" width="400" height="300" loading="lazy">
+            </div>
+            <div class="gallery-card-content">
+              <span class="gallery-category">Горы</span>
+              <h3>Эверест</h3>
+              <p>Самая высокая вершина мира возвышается над ледником Кхумбу, привлекая альпинистов и храня древние ледовые записи климата.</p>
+              <button type="button" class="like-btn" aria-pressed="false" aria-label="Лайк: Эверест">
+                <span class="like-icon" aria-hidden="true">♡</span>
+                <span class="like-count">0</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="mountains">
+            <div class="gallery-card-image">
+              <img src="images/fuji.jpg" alt="Фудзи на рассвете" width="400" height="300" loading="lazy">
+            </div>
+            <div class="gallery-card-content">
+              <span class="gallery-category">Горы</span>
+              <h3>Фудзи</h3>
+              <p>Священный японский стратовулкан с идеальной симметрией — культурный символ, видимый из Токио в ясную погоду.</p>
+              <button type="button" class="like-btn" aria-pressed="false" aria-label="Лайк: Фудзи">
+                <span class="like-icon" aria-hidden="true">♡</span>
+                <span class="like-count">0</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="mountains">
+            <div class="gallery-card-image">
+              <img src="images/kilimanjaro.jpg" alt="Килиманджаро над облаками" width="400" height="300" loading="lazy">
+            </div>
+            <div class="gallery-card-content">
+              <span class="gallery-category">Горы</span>
+              <h3>Килиманджаро</h3>
+              <p>Спящий вулкан в Танзании с уникальными природными зонами — от саванны до ледников на вершине.</p>
+              <button type="button" class="like-btn" aria-pressed="false" aria-label="Лайк: Килиманджаро">
+                <span class="like-icon" aria-hidden="true">♡</span>
+                <span class="like-count">0</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="landscapes">
+            <div class="gallery-card-image">
+              <img src="images/alps.jpg" alt="Альпийские луга и вершины Альп" width="400" height="300" loading="lazy">
+            </div>
+            <div class="gallery-card-content">
+              <span class="gallery-category">Пейзажи</span>
+              <h3>Альпы</h3>
+              <p>Великая горная система Европы простирается через восемь стран, формируя погоду, туризм и центры биоразнообразия.</p>
+              <button type="button" class="like-btn" aria-pressed="false" aria-label="Лайк: Альпы">
+                <span class="like-icon" aria-hidden="true">♡</span>
+                <span class="like-count">0</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="volcanoes">
+            <div class="gallery-card-image">
+              <img src="images/mauna-loa.jpg" alt="Щитовой вулкан Мауна-Лоа на Гавайях" width="400" height="300" loading="lazy">
+            </div>
+            <div class="gallery-card-content">
+              <span class="gallery-category">Вулканы</span>
+              <h3>Мауна-Лоа</h3>
+              <p>Массивный гавайский щитовой вулкан создаёт длинные изливистые лавовые потоки, постепенно наращивая остров.</p>
+              <button type="button" class="like-btn" aria-pressed="false" aria-label="Лайк: Мауна-Лоа">
+                <span class="like-icon" aria-hidden="true">♡</span>
+                <span class="like-count">0</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="volcanoes">
+            <div class="gallery-card-image">
+              <img src="images/etna.jpg" alt="Этна с вулканическим дымом" width="400" height="300" loading="lazy">
+            </div>
+            <div class="gallery-card-content">
+              <span class="gallery-category">Вулканы</span>
+              <h3>Этна</h3>
+              <p>Активный сицилийский стратовулкан — один из наиболее изучаемых в мире, с частыми стромболианскими извержениями.</p>
+              <button type="button" class="like-btn" aria-pressed="false" aria-label="Лайк: Этна">
+                <span class="like-icon" aria-hidden="true">♡</span>
+                <span class="like-count">0</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="volcanoes">
+            <div class="gallery-card-image">
+              <img src="images/vesuvius.jpg" alt="Везувий с видом на залив Неаполя" width="400" height="300" loading="lazy">
+            </div>
+            <div class="gallery-card-content">
+              <span class="gallery-category">Вулканы</span>
+              <h3>Везувий</h3>
+              <p>Известен извержением 79 года н. э., погребшим Помпеи; вулкан находится под постоянным наблюдением у Неаполя.</p>
+              <button type="button" class="like-btn" aria-pressed="false" aria-label="Лайк: Везувий">
+                <span class="like-icon" aria-hidden="true">♡</span>
+                <span class="like-count">0</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="gallery-card" data-category="landscapes">
+            <div class="gallery-card-image">
+              <img src="images/patagonia.jpg" alt="Патагонские вершины и ледники" width="400" height="300" loading="lazy">
+            </div>
+            <div class="gallery-card-content">
+              <span class="gallery-category">Пейзажи</span>
+              <h3>Патагония</h3>
+              <p>Юг Аргентины и Чили — гранитные шпили, ледниковые поля и ветреные степи на краю Анд.</p>
+              <button type="button" class="like-btn" aria-pressed="false" aria-label="Лайк: Патагония">
+                <span class="like-icon" aria-hidden="true">♡</span>
+                <span class="like-count">0</span>
+              </button>
+            </div>
+          </article>
+        </div>
+        <p class="gallery-empty hidden" id="gallery-empty" role="status">Нет изображений по выбранному фильтру.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><span class="student-name">Ганаденов Роман</span></p>
+      <p>Студент первого курса</p>
+      <p>&copy; <span class="current-year">2026</span> Исследователь гор и вулканов</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
